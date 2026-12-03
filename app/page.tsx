@@ -342,8 +342,8 @@ export default function Home() {
       {/* Header Fixed Layout (Approved Top Bar harmonized to Pitch-Black Dashed Grid) */}
       <header
         className={`fixed top-0 w-full z-50 bg-hud-bg/95 backdrop-blur-md border-b border-dashed border-studio-dashed transition-all duration-500 ease-in-out ${isHeaderVisible
-            ? "translate-y-0 opacity-100"
-            : "-translate-y-full opacity-0 pointer-events-none"
+          ? "translate-y-0 opacity-100"
+          : "-translate-y-full opacity-0 pointer-events-none"
           }`}
       >
         <nav className="flex justify-between items-center px-6 lg:px-[80px] py-4 max-w-container-max mx-auto h-[70px]">

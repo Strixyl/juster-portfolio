@@ -30,7 +30,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://juster-portfolio.vercel.app"),
-  title: "JUSTER | Frontend Developer",
+  title: "| JUSTER |",
   description: "Designer for brands that refuse to blend in.",
   openGraph: {
     title: "JUSTER | Frontend Developer",
@@ -50,12 +50,12 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "JUSTER | Frontend Developer",
+    title: "| JUSTER |",
     description: "Designer for brands that refuse to blend in.",
     images: ["/images/og-image.png"],
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/public/images/j.jpg",
   },
 };
 
