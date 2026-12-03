@@ -106,6 +106,27 @@ export function StudioSpecIcon({
 }
 
 /**
+ * Crisp monochrome Anthropic A\ monogram mark for certificate cards
+ */
+export function AnthropicMark({ className = "w-5 h-5" }: AccentProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={`pointer-events-none select-none shrink-0 ${className}`}
+    >
+      <path d="M17.304 3.541h-3.672l6.696 16.918H24Z" />
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M6.696 3.541 0 20.459h3.744l1.37-3.553h7.005l1.369 3.553h3.744L10.536 3.541Zm-.371 10.223L8.616 7.82l2.291 5.945Z"
+      />
+    </svg>
+  );
+}
+
+/**
  * Ultra-faint architectural wireframe blueprint outline restricted to wide outer margins
  */
 export function StudioBlueprintMargin({ className = "" }: AccentProps) {

@@ -4,12 +4,58 @@ import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
+  AnthropicMark,
   HudPixelBlocks,
   StudioArrowNE,
   StudioSpecIcon,
   StudioBlueprintMargin,
 } from "./components/HudAccents";
 import { PhilosophyStage } from "./components/PhilosophyStage";
+
+const ANTHROPIC_CERTIFICATES = [
+  {
+    id: "xh9zmonsmx47",
+    title: "Model Context Protocol: Advanced Topics",
+    issuer: "ANTHROPIC",
+    issued: "SEP 2026",
+    verifyUrl: "https://verify.skilljar.com/c/xh9zmonsmx47",
+  },
+  {
+    id: "46m57jq5e73p",
+    title: "Introduction to Subagents",
+    issuer: "ANTHROPIC",
+    issued: "SEP 2026",
+    verifyUrl: "https://verify.skilljar.com/c/46m57jq5e73p",
+  },
+  {
+    id: "wv5336astaa9",
+    title: "Claude Code in Action",
+    issuer: "ANTHROPIC",
+    issued: "AUG 2026",
+    verifyUrl: "https://verify.skilljar.com/c/wv5336astaa9",
+  },
+  {
+    id: "scv85puok9fd",
+    title: "AI Fluency for Students",
+    issuer: "ANTHROPIC",
+    issued: "JUL 2026",
+    verifyUrl: "https://verify.skilljar.com/c/scv85puok9fd",
+  },
+  {
+    id: "22fv7i6y2rxb",
+    title: "Introduction to Claude Cowork",
+    issuer: "ANTHROPIC",
+    issued: "JUL 2026",
+    verifyUrl: "https://verify.skilljar.com/c/22fv7i6y2rxb",
+  },
+  {
+    id: "hx855kyoy83f",
+    title: "Claude Platform 101",
+    issuer: "ANTHROPIC",
+    issued: "JUL 2026",
+    verifyUrl: "https://verify.skilljar.com/c/hx855kyoy83f",
+  },
+];
 
 const CREDENTIALS = [
   {
@@ -295,11 +341,10 @@ export default function Home() {
     <div className="relative min-h-screen bg-studio-bg text-studio-fg selection:bg-studio-fg selection:text-studio-bg">
       {/* Header Fixed Layout (Approved Top Bar harmonized to Pitch-Black Dashed Grid) */}
       <header
-        className={`fixed top-0 w-full z-50 bg-hud-bg/95 backdrop-blur-md border-b border-dashed border-studio-dashed transition-all duration-500 ease-in-out ${
-          isHeaderVisible
+        className={`fixed top-0 w-full z-50 bg-hud-bg/95 backdrop-blur-md border-b border-dashed border-studio-dashed transition-all duration-500 ease-in-out ${isHeaderVisible
             ? "translate-y-0 opacity-100"
             : "-translate-y-full opacity-0 pointer-events-none"
-        }`}
+          }`}
       >
         <nav className="flex justify-between items-center px-6 lg:px-[80px] py-4 max-w-container-max mx-auto h-[70px]">
           <div className="flex items-center gap-3 text-[22px] md:text-[26px] tracking-[0.14em] text-hud-fg-bright font-bold uppercase leading-none font-pixel select-none flex-1">
@@ -401,64 +446,64 @@ export default function Home() {
 
           <div className="max-w-4xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-0 text-left mt-24 border-y border-dashed border-studio-dashed divide-y md:divide-y-0 md:divide-x divide-dashed divide-studio-dashed bg-studio-bg/90">
-            <div className="space-y-4 p-7 md:p-8 rounded-none">
-              <span className="text-[11px] text-studio-muted font-mono tracking-[0.18em] uppercase block">
-                <span>{"// "}</span>
-                <span className="font-pixel text-xl md:text-2xl text-studio-fg align-baseline mx-0.5">
-                  01
+              <div className="space-y-4 p-7 md:p-8 rounded-none">
+                <span className="text-[11px] text-studio-muted font-mono tracking-[0.18em] uppercase block">
+                  <span>{"// "}</span>
+                  <span className="font-pixel text-xl md:text-2xl text-studio-fg align-baseline mx-0.5">
+                    01
+                  </span>
+                  <span>{" / IDENTITY"}</span>
                 </span>
-                <span>{" / IDENTITY"}</span>
-              </span>
-              <div>
-                <h3 className="text-base font-semibold uppercase tracking-[0.14em] text-studio-fg">
-                  Precision
-                </h3>
-                <span className="studio-accent-bar mt-2.5" aria-hidden="true" />
+                <div>
+                  <h3 className="text-base font-semibold uppercase tracking-[0.14em] text-studio-fg">
+                    Precision
+                  </h3>
+                  <span className="studio-accent-bar mt-2.5" aria-hidden="true" />
+                </div>
+                <p className="text-studio-secondary text-sm leading-relaxed">
+                  Meticulous attention to every pixel and transition, ensuring a
+                  seamless digital performance.
+                </p>
               </div>
-              <p className="text-studio-secondary text-sm leading-relaxed">
-                Meticulous attention to every pixel and transition, ensuring a
-                seamless digital performance.
-              </p>
-            </div>
-            <div className="space-y-4 p-7 md:p-8 rounded-none">
-              <span className="text-[11px] text-studio-muted font-mono tracking-[0.18em] uppercase block">
-                <span>{"// "}</span>
-                <span className="font-pixel text-xl md:text-2xl text-studio-fg align-baseline mx-0.5">
-                  02
+              <div className="space-y-4 p-7 md:p-8 rounded-none">
+                <span className="text-[11px] text-studio-muted font-mono tracking-[0.18em] uppercase block">
+                  <span>{"// "}</span>
+                  <span className="font-pixel text-xl md:text-2xl text-studio-fg align-baseline mx-0.5">
+                    02
+                  </span>
+                  <span>{" / EXPERIENCE"}</span>
                 </span>
-                <span>{" / EXPERIENCE"}</span>
-              </span>
-              <div>
-                <h3 className="text-base font-semibold uppercase tracking-[0.14em] text-studio-fg">
-                  Intuition
-                </h3>
-                <span className="studio-accent-bar mt-2.5" aria-hidden="true" />
+                <div>
+                  <h3 className="text-base font-semibold uppercase tracking-[0.14em] text-studio-fg">
+                    Intuition
+                  </h3>
+                  <span className="studio-accent-bar mt-2.5" aria-hidden="true" />
+                </div>
+                <p className="text-studio-secondary text-sm leading-relaxed">
+                  Creating interfaces that users understand instinctively,
+                  reducing friction and increasing joy.
+                </p>
               </div>
-              <p className="text-studio-secondary text-sm leading-relaxed">
-                Creating interfaces that users understand instinctively,
-                reducing friction and increasing joy.
-              </p>
-            </div>
-            <div className="space-y-4 p-7 md:p-8 rounded-none">
-              <span className="text-[11px] text-studio-muted font-mono tracking-[0.18em] uppercase block">
-                <span>{"// "}</span>
-                <span className="font-pixel text-xl md:text-2xl text-studio-fg align-baseline mx-0.5">
-                  03
+              <div className="space-y-4 p-7 md:p-8 rounded-none">
+                <span className="text-[11px] text-studio-muted font-mono tracking-[0.18em] uppercase block">
+                  <span>{"// "}</span>
+                  <span className="font-pixel text-xl md:text-2xl text-studio-fg align-baseline mx-0.5">
+                    03
+                  </span>
+                  <span>{" / SYSTEM"}</span>
                 </span>
-                <span>{" / SYSTEM"}</span>
-              </span>
-              <div>
-                <h3 className="text-base font-semibold uppercase tracking-[0.14em] text-studio-fg">
-                  Inclusivity
-                </h3>
-                <span className="studio-accent-bar mt-2.5" aria-hidden="true" />
+                <div>
+                  <h3 className="text-base font-semibold uppercase tracking-[0.14em] text-studio-fg">
+                    Inclusivity
+                  </h3>
+                  <span className="studio-accent-bar mt-2.5" aria-hidden="true" />
+                </div>
+                <p className="text-studio-secondary text-sm leading-relaxed">
+                  Design that speaks to everyone, regardless of ability or device,
+                  ensuring no user is left behind.
+                </p>
               </div>
-              <p className="text-studio-secondary text-sm leading-relaxed">
-                Design that speaks to everyone, regardless of ability or device,
-                ensuring no user is left behind.
-              </p>
             </div>
-          </div>
           </div>
         </div>
       </section>
@@ -487,9 +532,9 @@ export default function Home() {
 
         <div className="px-6 lg:px-[80px] max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Card 1: Traffic Management System - Live Project (col-span-2, row-span-2) */}
+            {/* Card 1: CarMod Sim - 3D Showroom & Drive Simulator (col-span-2, row-span-2) */}
             <motion.a
-              href="https://traffic-management-system-cyan.vercel.app/"
+              href="https://modshowroom.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.005 }}
@@ -508,8 +553,8 @@ export default function Home() {
 
               <div className="relative w-full aspect-video rounded-none overflow-hidden border border-studio-subtle my-6 bg-studio-bg">
                 <Image
-                  src="/images/tms.png"
-                  alt="Traffic Management System"
+                  src="/images/carmod-sim.png"
+                  alt="CarMod Sim — 3D Supercar Showroom & Drive Simulator"
                   fill
                   sizes="(max-width: 768px) 100vw, 800px"
                   placeholder="blur"
@@ -520,34 +565,35 @@ export default function Home() {
 
               <div className="text-left w-full">
                 <h3 className="text-xl md:text-2xl font-semibold uppercase tracking-[0.08em] text-studio-fg">
-                  Traffic Management System
+                  CarMod Sim
                 </h3>
                 <span className="studio-accent-bar mt-3" aria-hidden="true" />
                 <p className="text-studio-secondary text-sm mt-4 leading-relaxed max-w-xl">
-                  A high-performance real-time traffic analysis and control
-                  system designed to streamline transit logistics and smart-city
-                  dispatch routing pipelines.
+                  A 100% procedural 3D supercar showroom and driving simulator
+                  featuring 6 playable vehicles, sculpted PBR bodywork, Studio
+                  Photo Mode, wet-expressway &amp; alpine-snow physics, and
+                  synthesized multi-cylinder Web Audio.
                 </p>
                 <div className="flex flex-wrap gap-x-6 gap-y-2 items-center mt-6 pt-4 border-t border-dashed border-studio-dashed text-[11px] font-mono uppercase tracking-[0.14em]">
                   <span className="inline-flex items-center gap-2">
-                    <StudioSpecIcon variant="layers" className="w-3 h-3 text-studio-muted" />
-                    <span className="text-studio-muted">FRONTEND</span>
+                    <StudioSpecIcon variant="box" className="w-3 h-3 text-studio-muted" />
+                    <span className="text-studio-muted">THREE.JS</span>
                     <span className="text-studio-muted">{"//"}</span>
-                    <span className="text-studio-fg">ARCHITECTURE</span>
+                    <span className="text-studio-fg">3D SHOWROOM</span>
                   </span>
                   <span className="inline-flex items-center gap-2">
                     <StudioSpecIcon variant="code" className="w-3 h-3 text-studio-muted" />
                     <span className="text-studio-muted">REACT</span>
                     <span className="text-studio-muted">{"//"}</span>
-                    <span className="text-studio-fg">TAILWIND</span>
+                    <span className="text-studio-fg">TYPESCRIPT</span>
                   </span>
                 </div>
               </div>
             </motion.a>
 
-            {/* Card 2: Breeders Enterprise - Live Project (col-span-1) */}
+            {/* Card 2: Thesis NLP — Sentiment & Categorization Engine (col-span-1) */}
             <motion.a
-              href="https://www.breedersenterprise.com/"
+              href="https://github.com/Strixyl/lms_scratch"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.005 }}
@@ -560,32 +606,37 @@ export default function Home() {
                   <span className="font-pixel text-sm text-studio-fg">02</span>
                 </span>
                 <span className="studio-btn-secondary px-2.5 py-1 text-[10px]">
-                  LIVE ↗
+                  GITHUB ↗
                 </span>
               </div>
 
               <div className="relative w-full aspect-video rounded-none overflow-hidden border border-studio-subtle my-4 bg-studio-bg">
                 <Image
-                  src="/images/bea.png"
-                  alt="Breeders Enterprise"
+                  src="/images/sentiment-analysis.png"
+                  alt="AI Model Explainer Studio — RoBERTa Sentiment & Naïve Bayes Categorization"
                   fill
                   sizes="(max-width: 768px) 100vw, 400px"
                   placeholder="blur"
                   blurDataURL={blurDataURL}
-                  className="studio-media object-cover group-hover:scale-[1.03]"
+                  className="studio-media object-cover object-top group-hover:scale-[1.03]"
                 />
               </div>
 
               <div className="text-left w-full">
                 <h3 className="text-base font-semibold uppercase tracking-[0.08em] text-studio-fg">
-                  Breeders Enterprise
+                  Sentiment &amp; Categorization AI
                 </h3>
+                <p className="text-studio-secondary text-xs mt-1.5 leading-relaxed">
+                  BSCS thesis NLP module combining CardiffNLP RoBERTa clause
+                  sentiment analysis with Multinomial Naïve Bayes category
+                  classification and an interactive Model Explainer.
+                </p>
                 <div className="flex justify-between items-center mt-3 pt-3 border-t border-dashed border-studio-dashed text-[10px] font-mono uppercase tracking-[0.14em]">
                   <span className="inline-flex items-center gap-1.5">
-                    <StudioSpecIcon variant="grid" className="w-3 h-3 text-studio-muted" />
-                    <span className="text-studio-muted">FRONTEND</span>
+                    <StudioSpecIcon variant="terminal" className="w-3 h-3 text-studio-muted" />
+                    <span className="text-studio-muted">ROBERTA</span>
                     <span className="text-studio-muted">{"//"}</span>
-                    <span className="text-studio-fg">UI EXECUTION</span>
+                    <span className="text-studio-fg">NAÏVE BAYES</span>
                   </span>
                 </div>
               </div>
@@ -626,40 +677,55 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* Card 4: Project Space Four - Coming Soon (col-span-1) */}
-            <motion.div
+            {/* Card 4: Traffic Management System - Live Project (col-span-1) */}
+            <motion.a
+              href="https://traffic-management-system-cyan.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.005 }}
               whileTap={{ scale: 0.99 }}
-              className="studio-card p-6 flex flex-col justify-between group md:col-span-1 min-h-[220px]"
+              className="studio-card p-6 flex flex-col justify-between group md:col-span-1 min-h-[240px]"
             >
               <div className="flex justify-between items-center gap-2">
                 <span className="text-[11px] font-mono text-studio-muted tracking-[0.18em] uppercase">
-                  <span>{"// SPACE "}</span>
+                  <span>{"// WORK - "}</span>
                   <span className="font-pixel text-sm text-studio-fg">04</span>
                 </span>
-                <span className="text-[10px] px-2.5 py-0.5 bg-studio-bg text-studio-fg border border-studio-border rounded-none font-mono tracking-[0.16em] uppercase">
-                  IN DEV
+                <span className="studio-btn-secondary px-2.5 py-1 text-[10px]">
+                  LIVE ↗
                 </span>
               </div>
-              <div className="my-4 text-left">
+
+              <div className="relative w-full aspect-video rounded-none overflow-hidden border border-studio-subtle my-4 bg-studio-bg">
+                <Image
+                  src="/images/tms.png"
+                  alt="Traffic Management System"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  placeholder="blur"
+                  blurDataURL={blurDataURL}
+                  className="studio-media object-cover group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="text-left w-full">
                 <h3 className="text-base font-semibold uppercase tracking-[0.08em] text-studio-fg">
-                  Project Space Four
+                  Traffic Management System
                 </h3>
-                <p className="text-studio-secondary text-xs mt-2.5 leading-relaxed">
-                  Optimized Next.js systems implementing dynamic client-side
-                  animations.
+                <p className="text-studio-secondary text-xs mt-1.5 leading-relaxed">
+                  Real-time traffic analysis and control system built to
+                  streamline transit logistics and smart-city dispatch routing.
                 </p>
+                <div className="flex justify-between items-center mt-3 pt-3 border-t border-dashed border-studio-dashed text-[10px] font-mono uppercase tracking-[0.14em]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <StudioSpecIcon variant="layers" className="w-3 h-3 text-studio-muted" />
+                    <span className="text-studio-muted">REACT</span>
+                    <span className="text-studio-muted">{"//"}</span>
+                    <span className="text-studio-fg">TAILWIND</span>
+                  </span>
+                </div>
               </div>
-              <div className="flex justify-between items-center pt-3 border-t border-dashed border-studio-dashed text-[10px] font-mono uppercase tracking-[0.14em] w-full">
-                <span className="inline-flex items-center gap-1.5">
-                  <StudioSpecIcon variant="layers" className="w-3 h-3 text-studio-muted" />
-                  <span className="text-studio-muted">UI SYSTEM</span>
-                  <span className="text-studio-muted">{"//"}</span>
-                  <span className="text-studio-fg">MOTION</span>
-                </span>
-                <span className="text-studio-muted">COMING SOON</span>
-              </div>
-            </motion.div>
+            </motion.a>
 
             {/* Card 5: Project Space Five - Coming Soon (col-span-2) */}
             <motion.div
@@ -713,12 +779,85 @@ export default function Home() {
             </div>
             <div className="hidden md:flex items-center gap-2 text-[11px] text-studio-secondary font-mono uppercase tracking-[0.2em]">
               <StudioSpecIcon variant="shield" className="w-3.5 h-3.5 text-studio-fg" />
-              <span>CREDLY VERIFIED</span>
+              <span>ANTHROPIC // CREDLY VERIFIED</span>
             </div>
           </div>
         </div>
 
         <div className="px-6 lg:px-[80px] max-w-6xl mx-auto">
+          {/* Anthropic Academy Certificates */}
+          <div className="flex justify-between items-center mb-6">
+            <span className="text-[11px] font-mono text-studio-muted tracking-[0.18em] uppercase">
+              <span>{"// "}</span>
+              <span className="font-pixel text-sm text-studio-fg mx-0.5">01</span>
+              <span>{" / ANTHROPIC ACADEMY"}</span>
+            </span>
+            <span className="text-[10px] font-mono text-studio-muted tracking-[0.16em] uppercase">
+              06 CERTIFICATES
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {ANTHROPIC_CERTIFICATES.map((cert, index) => (
+              <div
+                key={cert.id}
+                className="studio-card p-6 flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="flex justify-between items-center gap-3 mb-6">
+                    <div className="w-10 h-10 flex items-center justify-center bg-studio-bg border border-studio-subtle group-hover:border-studio-fg transition-colors duration-200">
+                      <AnthropicMark className="w-5 h-5 text-studio-fg" />
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[10px] px-2.5 py-0.5 bg-studio-bg text-studio-secondary border border-studio-subtle rounded-none font-mono tracking-[0.14em] uppercase">
+                        {cert.issued}
+                      </span>
+                      <span className="font-pixel text-xs text-studio-muted">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                  </div>
+
+                  <h3 className="text-base font-semibold uppercase tracking-[0.06em] text-studio-fg leading-snug">
+                    {cert.title}
+                  </h3>
+                  <span className="studio-accent-bar mt-3" aria-hidden="true" />
+                  <p className="text-[11px] font-mono text-studio-muted mt-3 uppercase tracking-[0.14em]">
+                    {cert.issuer}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-dashed border-studio-dashed flex flex-col gap-3">
+                  <p className="text-[10px] font-mono text-studio-muted tracking-[0.12em]">
+                    <span>{"ID // "}</span>
+                    <span className="text-studio-secondary">{cert.id}</span>
+                  </p>
+                  <a
+                    href={cert.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="studio-link inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] text-studio-secondary w-fit"
+                  >
+                    <span>SHOW CREDENTIAL</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Credly Verified Badges */}
+          <div className="flex justify-between items-center mt-14 pt-12 mb-6 border-t border-dashed border-studio-dashed">
+            <span className="text-[11px] font-mono text-studio-muted tracking-[0.18em] uppercase">
+              <span>{"// "}</span>
+              <span className="font-pixel text-sm text-studio-fg mx-0.5">02</span>
+              <span>{" / CREDLY BADGES"}</span>
+            </span>
+            <span className="text-[10px] font-mono text-studio-muted tracking-[0.16em] uppercase">
+              03 BADGES
+            </span>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {CREDENTIALS.map((item) => (
               <div
